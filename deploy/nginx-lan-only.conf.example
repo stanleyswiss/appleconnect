@@ -1,0 +1,44 @@
+# Optional: lock the dashboard to your home/office LAN while keeping a valid
+# public TLS cert (so HTTPS + PWA + push still work). Pair this with
+# API_REQUIRE_TOKEN=0 in .env if you want no in-app token prompt on the LAN.
+#
+# Note: if your LAN reaches the public IP via NAT hairpin, clients may appear as
+# your router's LAN IP — the broad private ranges below cover that. Keep the
+# ACME location open so Let's Encrypt can still renew.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name appstats.example.com;
+    location /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name appstats.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/appstats.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/appstats.example.com/privkey.pem;
+
+    # keep ACME reachable from the internet for renewals
+    location /.well-known/acme-challenge/ { root /var/www/html; }
+
+    location / {
+        allow 127.0.0.1;
+        allow ::1;
+        allow 192.168.0.0/16;
+        allow 10.0.0.0/8;
+        allow 172.16.0.0/12;
+        deny all;
+
+        proxy_pass http://127.0.0.1:3010;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 5M;
+    }
+}

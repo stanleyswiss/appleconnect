@@ -1,0 +1,15 @@
+# secrets & config — never commit
+.env
+.env.*
+!.env.example
+secrets/
+*.p8
+
+# runtime data (cache, push subscriptions, fx rates)
+data/
+
+# deps & misc
+node_modules/
+npm-debug.log*
+.DS_Store
+*.log

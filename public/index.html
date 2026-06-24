@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AppleConnect" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <link rel="icon" href="/icons/icon-180.png" />
+  <title>AppleConnect</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Token gate -->
+  <div id="gate" class="gate hidden">
+    <div class="gate-card">
+      <div class="brand"><span class="logo">AC</span><div><b>AppleConnect</b><small>App Store Connect stats</small></div></div>
+      <label>Access token</label>
+      <input id="tokenInput" type="password" placeholder="Paste your API token" autocomplete="current-password" />
+      <button id="tokenBtn" class="primary">Unlock</button>
+      <p id="gateErr" class="err"></p>
+    </div>
+  </div>
+
+  <!-- App -->
+  <header id="topbar" class="hidden">
+    <span class="logo sm">AC</span>
+    <div class="title">
+      <b>AppleConnect</b>
+      <small id="sub">—</small>
+    </div>
+    <button id="notifyBtn" class="icon" title="Enable notifications" aria-label="Enable notifications">🔔</button>
+    <button id="refreshBtn" class="icon" title="Refresh" aria-label="Refresh">⟳</button>
+  </header>
+
+  <nav id="periods" class="periods hidden">
+    <button class="seg active" data-p="24h">24h</button>
+    <button class="seg" data-p="7d">7 days</button>
+    <button class="seg" data-p="30d">30 days</button>
+    <button class="seg" data-p="all">All time</button>
+  </nav>
+
+  <main id="content" class="hidden"></main>
+
+  <div id="loader" class="loader hidden"><div class="spin"></div></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

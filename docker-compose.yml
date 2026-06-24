@@ -1,0 +1,18 @@
+services:
+  appleconnect:
+    build: .
+    # or use a prebuilt image instead of build:
+    # image: ghcr.io/YOUR_USERNAME/appleconnect:latest
+    container_name: appleconnect
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+    ports:
+      - "3010:3010"
+    volumes:
+      # your App Store Connect .p8 key (read-only). Point ASC_P8_PATH in .env at
+      # /app/secrets/AuthKey_XXXXXXXXXX.p8
+      - ./secrets:/app/secrets:ro
+      # persistent cache (sales reports, fx rates) + push subscriptions
+      - ./data:/app/data
