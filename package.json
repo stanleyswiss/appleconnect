@@ -14,6 +14,6 @@
     "express": "^4.21.2",
     "web-push": "^3.6.7"
   },
-  "repository": { "type": "git", "url": "https://github.com/YOUR_USERNAME/appleconnect" },
+  "repository": { "type": "git", "url": "https://github.com/stanleyswiss/appleconnect" },
   "keywords": ["app-store-connect", "asc", "dashboard", "ios", "analytics", "pwa", "self-hosted"]
 }

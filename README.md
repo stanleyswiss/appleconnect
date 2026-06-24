@@ -10,7 +10,7 @@ A small, self-hosted **App Store Connect dashboard** — see your apps' **downlo
 - 🤖 **JSON API** for cron jobs / bots (e.g. a daily "what sold yesterday" summary).
 - 🟢 Shows **only live (READY_FOR_SALE) apps** by default.
 
-> _Add a screenshot here — e.g. `docs/screenshot.png`. (Use a dummy/blurred capture; don't publish your real numbers.)_
+<p align="center"><img src="docs/screenshot.png" alt="AppleConnect dashboard — all-time view with totals banner and per-territory downloads/IAP" width="420"></p>
 
 ---
 
@@ -41,7 +41,7 @@ cron / bot  ───┘         │  - ES256 JWT from your .p8 (server-side)
 ## Quick start — Docker (recommended)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/appleconnect.git
+git clone https://github.com/stanleyswiss/appleconnect.git
 cd appleconnect
 cp .env.example .env            # fill in Issuer/Key/Vendor, generate API_TOKEN + VAPID keys
 mkdir -p secrets && cp /path/to/AuthKey_XXXXXXXXXX.p8 secrets/
@@ -59,7 +59,7 @@ Open <http://localhost:3010>. For access beyond localhost (and for web push), pu
 ## Quick start — bare metal
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/appleconnect.git
+git clone https://github.com/stanleyswiss/appleconnect.git
 cd appleconnect
 ./scripts/install.sh             # installs deps, generates secrets, writes .env interactively
 npm start

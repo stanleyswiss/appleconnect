@@ -2,7 +2,7 @@ services:
   appleconnect:
     build: .
     # or use a prebuilt image instead of build:
-    # image: ghcr.io/YOUR_USERNAME/appleconnect:latest
+    # image: ghcr.io/stanleyswiss/appleconnect:latest
     container_name: appleconnect
     restart: unless-stopped
     env_file: .env
